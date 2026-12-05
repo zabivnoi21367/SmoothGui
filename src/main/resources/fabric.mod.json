@@ -9,6 +9,9 @@
   "entrypoints": {
     "client": [
       "ru.smoothgui.SmoothGui"
+    ],
+    "modmenu": [
+      "ru.smoothgui.SmoothGuiModMenu"
     ]
   },
   "depends": {
