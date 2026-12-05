@@ -3,6 +3,7 @@
   "id": "smoothgui",
   "version": "${version}",
   "name": "SmoothGui",
+  "icon": "smothyduasi.png",
   "description": "Smooth and beautiful Minecraft GUI animations.",
   "authors": ["SmoothGui Team"],
   "environment": "client",
