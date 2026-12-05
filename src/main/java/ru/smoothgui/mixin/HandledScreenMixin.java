@@ -3,6 +3,7 @@ package ru.smoothgui.mixin;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.screen.ingame.HandledScreen;
 import net.minecraft.client.gui.screen.ingame.InventoryScreen;
+import org.joml.Matrix3x2fStack;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
@@ -39,10 +40,8 @@ public abstract class HandledScreenMixin {
             smoothgui$startTime = System.nanoTime();
         }
 
-        float speed = Math.max(
-                0.1f,
-                SmoothGuiConfig.animationSpeed
-        );
+        float speed = Math.max(0.1f,
+                SmoothGuiConfig.animationSpeed);
 
         float progress = (System.nanoTime() - smoothgui$startTime)
                 / 1_000_000f / (180f / speed);
@@ -50,16 +49,15 @@ public abstract class HandledScreenMixin {
         progress = Math.min(progress, 1.0f);
 
         float eased = 1.0f - (float) Math.pow(1.0f - progress, 3);
-
         float scale = 0.90f + 0.10f * eased;
 
-        var matrices = context.getMatrices();
+        Matrix3x2fStack matrices = context.getMatrices();
 
-        matrices.push();
+        matrices.pushMatrix();
 
-        matrices.translate(thisWidth() / 2.0, thisHeight() / 2.0, 0);
-        matrices.scale(scale, scale, 1.0f);
-        matrices.translate(-thisWidth() / 2.0, -thisHeight() / 2.0, 0);
+        matrices.translate(thisWidth() / 2.0f, thisHeight() / 2.0f);
+        matrices.scale(scale, scale);
+        matrices.translate(-thisWidth() / 2.0f, -thisHeight() / 2.0f);
 
         smoothgui$transformed = true;
     }
@@ -73,7 +71,7 @@ public abstract class HandledScreenMixin {
             CallbackInfo ci
     ) {
         if (smoothgui$transformed) {
-            context.getMatrices().pop();
+            context.getMatrices().popMatrix();
             smoothgui$transformed = false;
         }
     }
