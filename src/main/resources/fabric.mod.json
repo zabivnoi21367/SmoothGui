@@ -3,7 +3,7 @@
   "id": "smoothgui",
   "version": "${version}",
   "name": "SmoothGui",
-  "icon": "smothyduasi.png",
+  "icon": "smoothgui.png",
   "description": "Smooth and beautiful Minecraft GUI animations.",
   "authors": ["SmoothGui Team"],
   "mixins": ["smoothgui.mixins.json"],
