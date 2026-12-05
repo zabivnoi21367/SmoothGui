@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "smoothgui",
+  "version": "${version}",
+  "name": "SmoothGui",
+  "description": "Smooth and beautiful Minecraft GUI animations.",
+  "authors": ["SmoothGui Team"],
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "ru.smoothgui.SmoothGui"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.18.4",
+    "minecraft": "1.21.11",
+    "java": ">=21",
+    "fabric-api": "*",
+    "modmenu": "*"
+  }
+}
